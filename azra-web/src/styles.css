@@ -244,6 +244,12 @@ h1, h2, h3, h4, .title {
   border-radius: 12px; padding: 16px 20px;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
 }
+.dash-owner-wrap { display: flex; align-items: center; gap: 14px; }
+.dash-owner-avatar {
+  width: 58px; height: 58px; border-radius: 14px;
+  object-fit: cover; object-position: top center;
+  border: 2px solid var(--theme-color); background: #fff; flex-shrink: 0;
+}
 .dash-kicker { font-size: 12px; color: var(--theme-color); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
 .dash-topbar h3 { font-size: 22px; margin-top: 2px; }
 .dash-logos-pair { display: flex; gap: 8px; }
@@ -468,6 +474,18 @@ h1, h2, h3, h4, .title {
   background: var(--bg-card); border: 1px solid var(--border-color);
   border-radius: 16px; padding: 38px;
 }
+.contact-owner-banner {
+  display: flex; align-items: center; gap: 18px;
+  padding-bottom: 24px; margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+.contact-owner-photo {
+  width: 82px; height: 82px; border-radius: 16px;
+  object-fit: cover; object-position: top center;
+  border: 2px solid var(--theme-color); background: #fff; flex-shrink: 0;
+}
+.contact-owner-banner h3 { font-size: 24px; margin: 2px 0 4px; }
+.contact-owner-banner p { font-size: 14px; color: var(--text-body); }
 .contact-meta-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 28px; }
 .c-meta {
   background: var(--bg-dark-2); border: 1px solid var(--border-color);

@@ -69,9 +69,12 @@
 
         <div class="dash-main">
           <div class="dash-topbar">
-            <div>
-              <span class="dash-kicker">Managing Director Profile</span>
-              <h3>{{ company.profile().director.name }}</h3>
+            <div class="dash-owner-wrap">
+              <img src="images/md-mainul-islam.jpg" alt="Md. Mainul Islam — Managing Director" class="dash-owner-avatar" />
+              <div>
+                <span class="dash-kicker">Managing Director Profile</span>
+                <h3>{{ company.profile().director.name }}</h3>
+              </div>
             </div>
             <div class="dash-logos-pair">
               <img src="logos/azra-enterprise-logo.svg" alt="Azra Enterprise" />
@@ -367,6 +370,15 @@
 
     <div class="contact-card11">
       <div class="contact-card-info">
+        <div class="contact-owner-banner">
+          <img src="images/md-mainul-islam.jpg" alt="Md. Mainul Islam" class="contact-owner-photo" />
+          <div>
+            <span class="dash-kicker">Leadership &amp; Direct Contact</span>
+            <h3>{{ company.profile().director.name }}</h3>
+            <p>{{ company.profile().director.title }} &bull; Azra Enterprise &amp; Azratech International Ltd.</p>
+          </div>
+        </div>
+
         <div class="contact-meta-grid">
           <div class="c-meta">
             <small>Managing Director</small>
