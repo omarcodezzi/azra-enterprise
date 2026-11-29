@@ -38,6 +38,7 @@ export interface BrandMark {
 }
 
 export interface CompanyProfile {
+  tagline: string;
   companies: CompanyEntity[];
   director: {
     name: string;
@@ -48,6 +49,7 @@ export interface CompanyProfile {
     phones: string[];
     whatsappNumber: string;
     email: string;
+    secondaryEmail: string;
     websiteUrl: string;
     websiteLabel: string;
     address: string;

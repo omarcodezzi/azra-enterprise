@@ -18,14 +18,14 @@
     <div class="hero-content11">
       <div class="hero-pill11">
         <small>Azra Group</small>
-        <span>Md. Mainul Islam &bull; Dhaka-1229</span>
+        <span>{{ company.profile().tagline }}</span>
       </div>
 
       <h1>Industrial Chemicals, Lab Supplies &amp; ISO Accreditation</h1>
 
       <p class="hero-lead11">
-        Azra Enterprise &amp; Azratech International Ltd. — trusted supplier of textile &amp; laboratory chemicals,
-        garments accessories, and ISO/IEC accreditation consultancy across Bangladesh.
+        Azra Enterprise &amp; Azratech International Ltd. — led by Managing Director Md. Mainul Islam at
+        Kha-51/3, Tanpara, Nikunja-2, Dhaka.
       </p>
 
       <form class="form-style11" (ngSubmit)="handleHeroQuickStart()">
@@ -63,7 +63,7 @@
 
           <div class="dash-office-note">
             <small>Headquarters</small>
-            <span>House 40, Rd 11, Nikunja-2, Khilkhet, Dhaka-1229</span>
+            <span>Kha-51/3, Tanpara, Nikunja-2, Khilkhet, Dhaka-1229</span>
           </div>
         </aside>
 
@@ -105,9 +105,12 @@
             </div>
             <div class="dash-kpi">
               <span class="kpi-dot orange"></span>
-              <strong>azra.enterprise2019</strong>
+              <strong>Official Emails</strong>
               <button type="button" class="kpi-copy" (click)="copyValue(company.profile().contact.email, 'em')">
-                {{ copiedKey() === 'em' ? 'Copied' : 'Copy @gmail.com' }}
+                {{ copiedKey() === 'em' ? 'Copied!' : 'azra.enterprise2019@gmail.com' }}
+              </button>
+              <button type="button" class="kpi-copy" (click)="copyValue(company.profile().contact.secondaryEmail, 'em2')">
+                {{ copiedKey() === 'em2' ? 'Copied!' : 'azratech.international2021@gmail.com' }}
               </button>
             </div>
           </div>
@@ -425,7 +428,7 @@
           </div>
           <div class="c-meta">
             <small>Email &amp; Website</small>
-            <strong>{{ company.profile().contact.email }} &bull; {{ company.profile().contact.websiteLabel }}</strong>
+            <strong>{{ company.profile().contact.email }} &bull; {{ company.profile().contact.secondaryEmail }} &bull; {{ company.profile().contact.websiteLabel }}</strong>
           </div>
           <div class="c-meta">
             <small>Office Address</small>

@@ -2,31 +2,33 @@ import { Injectable, signal } from '@angular/core';
 import { CompanyProfile } from '../models/company.models';
 
 const PROFILE_DATA: CompanyProfile = {
+  tagline: 'Your Trusted Partner for Traceability, Quality, Service and Price.',
   companies: [
     {
       name: 'Azra Enterprise',
       tagline: 'Industrial Chemical & Garments Supply',
-      logoUrl: 'logos/azra-enterprise-logo.svg'
+      logoUrl: 'logos/azra-enterprise-banner.png'
     },
     {
       name: 'Azratech International Ltd.',
       tagline: 'Laboratory Solutions & ISO Consultancy',
-      logoUrl: 'logos/azratech-logo.svg'
+      logoUrl: 'logos/azra-group-lockup.jpg'
     }
   ],
   director: {
     name: 'Md. Mainul Islam',
     title: 'Managing Director',
-    bio: 'Leading Azra Enterprise and Azratech International Ltd. from Dhaka with a commitment to consistent industrial supply, precision laboratory sourcing, and international ISO/IEC accreditation excellence.'
+    bio: 'Leading Azra Enterprise and Azratech International Ltd. from Dhaka with a commitment to traceability, consistent quality, responsive service, and competitive pricing.'
   },
   contact: {
     phones: ['+8801724-721274', '+8801711-358541'],
     whatsappNumber: '8801724721274',
     email: 'azra.enterprise2019@gmail.com',
+    secondaryEmail: 'azratech.international2021@gmail.com',
     websiteUrl: 'https://arzaenterprise.com',
     websiteLabel: 'arzaenterprise.com',
-    address: 'House No. 40, Road No. 11, Nikunja-2, Khilkhet, Dhaka-1229, Bangladesh',
-    mapsUrl: 'https://maps.google.com/?q=House+40+Road+11+Nikunja-2+Khilkhet+Dhaka+1229'
+    address: 'Kha-51/3, Tanpara, Nikunja-2, Khilkhet, Dhaka-1229, Bangladesh',
+    mapsUrl: 'https://maps.google.com/?q=Kha-51/3+Tanpara+Nikunja-2+Khilkhet+Dhaka+1229'
   },
   socials: [
     {
@@ -165,8 +167,8 @@ const PROFILE_DATA: CompanyProfile = {
     }
   ],
   brands: [
-    { name: 'Azra Enterprise', subtitle: 'Industrial & Chemical Trading', logoUrl: 'logos/azra-enterprise-logo.svg' },
-    { name: 'Azratech International Ltd.', subtitle: 'Lab Solutions & ISO Consultancy', logoUrl: 'logos/azratech-logo.svg' },
+    { name: 'Azra Enterprise', subtitle: 'Traceability, Quality, Service & Price', logoUrl: 'logos/azra-enterprise-banner.png' },
+    { name: 'Azra & Azratech Group', subtitle: 'Dual Corporate Lockup', logoUrl: 'logos/azra-group-lockup.jpg' },
     { name: 'ZAM ZAM', subtitle: 'Associated Product Brand', logoUrl: 'logos/zamzam-logo.svg' },
     { name: 'AXIS', subtitle: 'Associated Product Brand', logoUrl: 'logos/axis-logo.svg' }
   ]
