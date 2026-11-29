@@ -259,6 +259,7 @@ h1, h2, h3, h4, .title {
 .dash-kpi {
   background: var(--bg-card); border: 1px solid var(--border-color);
   border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px;
+  min-width: 0; overflow: hidden;
 }
 .kpi-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .kpi-dot.purple { background: #6C33FF; }
@@ -268,7 +269,9 @@ h1, h2, h3, h4, .title {
 .dash-kpi strong { font-size: 14px; color: var(--text-heading); word-break: break-word; }
 .kpi-copy {
   background: none; border: none; padding: 0; text-align: left;
-  color: var(--theme-color); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none;
+  color: var(--theme-color); font-size: 11.5px; line-height: 1.35; font-weight: 600;
+  cursor: pointer; text-decoration: none;
+  overflow-wrap: anywhere; word-break: break-word;
 }
 
 .dash-lower-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
