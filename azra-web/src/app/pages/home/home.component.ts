@@ -29,6 +29,16 @@ interface FaqItem {
   a: string;
 }
 
+interface ProductItem {
+  id: string;
+  name: string;
+  category: 'vials' | 'filtration' | 'consumables';
+  categoryLabel: string;
+  spec: string;
+  imageUrl: string;
+  tone: 'purple' | 'blue' | 'emerald' | 'orange';
+}
+
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -197,6 +207,96 @@ export class HomeComponent {
   ];
   readonly openFaqIndex = signal<number>(0);
 
+  // Real Product Catalog with Azra-branded & laboratory consumables photos
+  readonly productFilter = signal<'all' | 'vials' | 'filtration' | 'consumables'>('all');
+  readonly products: ProductItem[] = [
+    {
+      id: 'hplc-crimp',
+      name: 'Azra 2ml Amber Crimp HPLC Vials',
+      category: 'vials',
+      categoryLabel: 'Chromatography Vials',
+      spec: '0.5–1.5ml graduated borosilicate amber glass with write-on patch & aluminum crimp cap.',
+      imageUrl: 'images/products/hplc-crimp-vials.jpg',
+      tone: 'purple'
+    },
+    {
+      id: 'hplc-screw',
+      name: 'Azra 2ml Amber Screw-Top Vials',
+      category: 'vials',
+      categoryLabel: 'Chromatography Vials',
+      spec: 'Graduated 2ml amber vials with blue screw caps and septa for HPLC/GC autosamplers.',
+      imageUrl: 'images/products/hplc-screw-vials.jpg',
+      tone: 'blue'
+    },
+    {
+      id: 'syringe-filters',
+      name: 'Azra NY 0.22 µm Syringe Filters',
+      category: 'filtration',
+      categoryLabel: 'Filtration',
+      spec: 'Hydrophilic Nylon (NY) 0.22 µm membrane syringe filters for clean HPLC sample preparation.',
+      imageUrl: 'images/products/syringe-filters-022.jpg',
+      tone: 'emerald'
+    },
+    {
+      id: 'filter-paper-41',
+      name: 'Azra Grade 41 Ashless Filter Papers',
+      category: 'filtration',
+      categoryLabel: 'Filtration',
+      spec: '100 circles, 125mm diameter fast-filtering quantitative ashless filter paper.',
+      imageUrl: 'images/products/filter-paper-grade41.jpg',
+      tone: 'emerald'
+    },
+    {
+      id: 'amber-sample',
+      name: 'Amber Glass Screw-Thread Sample Vials',
+      category: 'vials',
+      categoryLabel: 'Sample Vials',
+      spec: 'UV-protective amber glass storage and EPA/TOC sample collection vials.',
+      imageUrl: 'images/products/amber-sample-vials.png',
+      tone: 'orange'
+    },
+    {
+      id: 'centrifuge-50ml',
+      name: '50ml Conical Centrifuge Tubes',
+      category: 'consumables',
+      categoryLabel: 'Lab Consumables',
+      spec: 'Graduated sterile conical-bottom polypropylene tubes with leak-proof blue screw caps.',
+      imageUrl: 'images/products/centrifuge-tubes-50ml.jpg',
+      tone: 'blue'
+    },
+    {
+      id: 'spe-cartridges',
+      name: 'SPE Extraction Cartridges',
+      category: 'filtration',
+      categoryLabel: 'Sample Prep',
+      spec: 'Solid Phase Extraction cartridges supplied in protective bulk laboratory cartons.',
+      imageUrl: 'images/products/spe-cartridges.jpg',
+      tone: 'purple'
+    },
+    {
+      id: 'reagent-ampoules',
+      name: 'Pre-Filled Reagent / Media Ampoules',
+      category: 'consumables',
+      categoryLabel: 'Reagents & Media',
+      spec: 'Sealed ready-to-use reagent ampoules for rapid microbiological and water quality testing.',
+      imageUrl: 'images/products/reagent-ampoules.jpg',
+      tone: 'blue'
+    },
+    {
+      id: 'screw-caps',
+      name: 'PTFE / Septa Lined Screw Caps',
+      category: 'vials',
+      categoryLabel: 'Vial Closures',
+      spec: 'Chemically resistant ribbed screw caps with inert PTFE/silicone septa liners.',
+      imageUrl: 'images/products/vial-screw-caps.jpg',
+      tone: 'orange'
+    }
+  ];
+  readonly filteredProducts = computed(() => {
+    const f = this.productFilter();
+    return f === 'all' ? this.products : this.products.filter((p) => p.category === f);
+  });
+
   // Contact / Inquiry form
   senderName = '';
   senderPhone = '';
@@ -214,6 +314,16 @@ export class HomeComponent {
 
   toggleFaq(index: number): void {
     this.openFaqIndex.update((curr) => (curr === index ? -1 : index));
+  }
+
+  setProductFilter(filter: 'all' | 'vials' | 'filtration' | 'consumables'): void {
+    this.productFilter.set(filter);
+  }
+
+  inquireProduct(productName: string): void {
+    this.selectedTopic = 'Laboratory Chemicals, Reagents & Consumables';
+    this.messageBody = `Interested in quotation for: ${productName}`;
+    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   copyValue(value: string, key: string): void {

@@ -228,6 +228,41 @@
   </div>
 </section>
 
+<!-- 4. PRODUCTS SHOWCASE (REAL LABORATORY & AZRA PRODUCTS) -->
+<section class="products-sec11" id="products">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">Product Catalog</span>
+      <h2 class="title">Laboratory Vials, Filters &amp; Testing Consumables</h2>
+    </div>
+
+    <div class="product-filter-bar">
+      <button type="button" class="pfilter-btn" [class.active]="productFilter() === 'all'" (click)="setProductFilter('all')">All Products (9)</button>
+      <button type="button" class="pfilter-btn" [class.active]="productFilter() === 'vials'" (click)="setProductFilter('vials')">Vials &amp; Caps</button>
+      <button type="button" class="pfilter-btn" [class.active]="productFilter() === 'filtration'" (click)="setProductFilter('filtration')">Filtration &amp; SPE</button>
+      <button type="button" class="pfilter-btn" [class.active]="productFilter() === 'consumables'" (click)="setProductFilter('consumables')">Tubes &amp; Ampoules</button>
+    </div>
+
+    <div class="products-grid11">
+      @for (prod of filteredProducts(); track prod.id) {
+        <article class="product-card11">
+          <div class="product-img-stage">
+            <img [src]="prod.imageUrl" [alt]="prod.name" loading="lazy" />
+          </div>
+          <div class="product-card-body">
+            <span class="preview-tag" [attr.data-tone]="prod.tone">{{ prod.categoryLabel }}</span>
+            <h3>{{ prod.name }}</h3>
+            <p>{{ prod.spec }}</p>
+            <button type="button" class="product-quote-btn" (click)="inquireProduct(prod.name)">
+              Request Quote &rarr;
+            </button>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
 <!-- 4. HOW IT WORKS — 4 NUMBERED STEPS (SASICO .service-sec11) -->
 <section class="service-sec11" id="process">
   <div class="sasico-container">
