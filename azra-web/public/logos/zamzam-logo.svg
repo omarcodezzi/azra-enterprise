@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 380" width="850" height="380" role="img" aria-label="ZAM ZAM Vector Logo">
+  <title>ZAM ZAM</title>
+  <defs>
+    <style>
+      .red { fill: #E11B22; }
+      .green { fill: #007A3D; }
+    </style>
+  </defs>
+
+  <!-- First Z (Red) : x 36..148 -->
+  <path class="red" d="M 52 132 L 148 132 L 148 158 L 90 216 L 146 216 L 130 244 L 36 244 L 36 218 L 94 160 L 38 160 Z"/>
+
+  <!-- First A (Red) : x 158..264 -->
+  <path class="red" d="M 216 132 L 264 132 L 264 244 L 234 244 L 234 216 L 194 216 L 178 244 L 154 244 L 216 132 Z M 207 192 L 234 192 L 234 156 Z"/>
+
+  <!-- First M (Red) : x 280..404 -->
+  <path class="red" d="M 280 132 L 314 132 L 342 190 L 370 132 L 404 132 L 404 244 L 372 244 L 372 182 L 348 234 L 334 234 L 310 184 L 310 244 L 280 244 Z"/>
+
+  <!-- White knockout behind the diagonal green swoosh over M1 -->
+  <path fill="#FFFFFF" d="M 294 114 C 330 156 376 204 434 248 L 408 266 C 350 220 304 172 268 130 Z"/>
+
+  <!-- Second Z (Green) : x 438..550 -->
+  <path class="green" d="M 454 132 L 550 132 L 550 158 L 492 216 L 548 216 L 532 244 L 438 244 L 438 218 L 496 160 L 440 160 Z"/>
+
+  <!-- Second A (Red) : x 560..666 -->
+  <path class="red" d="M 618 132 L 666 132 L 666 244 L 636 244 L 636 216 L 596 216 L 580 244 L 556 244 L 618 132 Z M 609 192 L 636 192 L 636 156 Z"/>
+
+  <!-- Second M (Red) : x 682..806 -->
+  <path class="red" d="M 682 132 L 716 132 L 744 190 L 772 132 L 806 132 L 806 244 L 774 244 L 774 182 L 750 234 L 736 234 L 712 184 L 712 244 L 682 244 Z"/>
+
+  <!-- Primary Green Sweeping Orbit Swoosh -->
+  <path class="green" d="M 498 112
+    C 440 76 368 52 314 60
+    C 284 65 272 86 292 116
+    C 338 184 432 270 524 316
+    C 576 342 618 346 638 330
+    C 608 358 546 358 478 322
+    C 378 270 280 176 248 102
+    C 230 60 250 32 298 36
+    C 360 40 440 72 498 112 Z"/>
+
+  <!-- Upper Thin Red Inner Accent Swoosh -->
+  <path class="red" d="M 486 114
+    C 434 86 370 72 330 82
+    C 318 86 312 94 316 106
+    C 304 90 310 74 328 69
+    C 372 58 438 78 486 114 Z"/>
+
+  <!-- Lower Thin Red Outer Accent Swoosh -->
+  <path class="red" d="M 380 256
+    C 436 302 502 336 558 348
+    C 540 350 520 344 496 334
+    C 446 312 400 282 368 256 Z"/>
+</svg>

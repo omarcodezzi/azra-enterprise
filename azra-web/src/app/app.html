@@ -1,0 +1,99 @@
+<!-- SASICO STICKY ROUNDED HEADER -->
+<header class="header-style11" [class.sticky]="isSticky()">
+  <div class="sasico-container">
+    <div class="header-bottom">
+      <a href="#top" class="header-logo11" (click)="scrollTo('top'); $event.preventDefault()">
+        <img src="logos/azra-enterprise-logo.svg" alt="Azra Enterprise" class="logo-mark" />
+        <div class="logo-text">
+          <strong>Azra Enterprise</strong>
+          <small>Azratech International Ltd.</small>
+        </div>
+      </a>
+
+      <nav class="main-menu11" [class.open]="menuOpen()">
+        <a href="#top" class="active" (click)="scrollTo('top'); $event.preventDefault()">Home</a>
+        <a href="#solutions" (click)="scrollTo('solutions'); $event.preventDefault()">Solutions</a>
+        <a href="#process" (click)="scrollTo('process'); $event.preventDefault()">Process</a>
+        <a href="#benefits" (click)="scrollTo('benefits'); $event.preventDefault()">Standards</a>
+        <a href="#questions" (click)="scrollTo('questions'); $event.preventDefault()">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="mode-switch" role="group" aria-label="Dark or White Mode">
+          <button type="button" class="mode-btn" [class.active]="colorMode() === 'light'" (click)="setMode('light')">White</button>
+          <button type="button" class="mode-btn" [class.active]="colorMode() === 'dark'" (click)="setMode('dark')">Dark</button>
+        </div>
+
+        <a
+          [href]="'https://wa.me/' + company.profile().contact.whatsappNumber"
+          target="_blank"
+          rel="noopener"
+          class="btn-style1 menu-btn"
+        >
+          Contact Us
+        </a>
+
+        <button class="hamburger-btn" (click)="toggleMenu()" aria-label="Toggle Menu" [attr.aria-expanded]="menuOpen()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <router-outlet />
+</main>
+
+<!-- SASICO ROUNDED FOOTER -->
+<footer class="footer-style11">
+  <div class="sasico-container">
+    <div class="footer-info11">
+      <div class="footer-upper">
+        <div class="footer-cta-col">
+          <h2 class="footer-title">Partner with Azra Enterprise &amp; Azratech International Ltd.</h2>
+          <p class="footer-address">{{ company.profile().director.name }}, {{ company.profile().director.title }} &bull; {{ company.profile().contact.address }}</p>
+          <a href="#contact" class="btn-style1" (click)="scrollTo('contact'); $event.preventDefault()">Get Started With Us</a>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4>Divisions</h4>
+            <a href="#solutions" (click)="scrollTo('solutions'); $event.preventDefault()">Textile Chemicals</a>
+            <a href="#solutions" (click)="scrollTo('solutions'); $event.preventDefault()">Lab Chemicals &amp; Reagents</a>
+            <a href="#benefits" (click)="scrollTo('benefits'); $event.preventDefault()">ISO Consultancy <span class="new-pill">ISO</span></a>
+            <a href="#solutions" (click)="scrollTo('solutions'); $event.preventDefault()">Garments Accessories</a>
+          </div>
+          <div class="footer-col">
+            <h4>Standards</h4>
+            <a href="#benefits" (click)="scrollTo('benefits'); $event.preventDefault()">ISO/IEC 17025</a>
+            <a href="#benefits" (click)="scrollTo('benefits'); $event.preventDefault()">ISO 15189</a>
+            <a href="#benefits" (click)="scrollTo('benefits'); $event.preventDefault()">ISO/IEC 17020</a>
+            <a href="#benefits" (click)="scrollTo('benefits'); $event.preventDefault()">ISO/IEC 17021</a>
+          </div>
+          <div class="footer-col">
+            <h4>Connect</h4>
+            @for (s of company.profile().socials; track s.id) {
+              <a [href]="s.url" target="_blank" rel="noopener">{{ s.label }}</a>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-divider">
+        <button type="button" class="scroll-top-fab" (click)="scrollToTop()" aria-label="Scroll to top">&uarr;</button>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-legal">
+          <span>{{ company.profile().contact.phones[0] }}</span>
+          <span>{{ company.profile().contact.phones[1] }}</span>
+          <span>{{ company.profile().contact.email }}</span>
+        </div>
+        <div class="footer-copy">
+          &copy;2026 {{ company.profile().contact.websiteLabel }} &middot; All rights reserved.
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

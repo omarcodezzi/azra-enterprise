@@ -1,0 +1,9 @@
+node_modules/
+azra-web/node_modules/
+azra-web/dist/
+azra-web/.angular/
+.netlify/
+azra-web/.netlify/
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,421 @@
+<!-- 1. HERO SECTION (SASICO .hero-style11) -->
+<section class="hero-style11">
+  <!-- Subtle Floating 3D-style Corner Cards matching Sasico -->
+  <div class="float-icon float-tl" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#FE7F0A" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+  </div>
+  <div class="float-icon float-tr" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#0099FF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6 3"/></svg>
+  </div>
+  <div class="float-icon float-bl" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#10B981" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+  </div>
+  <div class="float-icon float-br" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="#6C33FF"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+  </div>
+
+  <div class="sasico-container">
+    <div class="hero-content11">
+      <div class="hero-pill11">
+        <small>Azra Group</small>
+        <span>Md. Mainul Islam &bull; Dhaka-1229</span>
+      </div>
+
+      <h1>Industrial Chemicals, Lab Supplies &amp; ISO Accreditation</h1>
+
+      <p class="hero-lead11">
+        Azra Enterprise &amp; Azratech International Ltd. — trusted supplier of textile &amp; laboratory chemicals,
+        garments accessories, and ISO/IEC accreditation consultancy across Bangladesh.
+      </p>
+
+      <form class="form-style11" (ngSubmit)="handleHeroQuickStart()">
+        <input
+          type="text"
+          name="heroQuery"
+          [(ngModel)]="heroPhoneOrEmail"
+          placeholder="Enter phone or requirement..."
+        />
+        <button type="submit" class="btn-style1">Request Quote</button>
+      </form>
+    </div>
+
+    <!-- Centered Dark Executive Dashboard Frame (replacing Sasico dashboard-dark.png) -->
+    <div class="dashboard-frame">
+      <div class="dash-shell">
+        <aside class="dash-sidebar">
+          <div class="dash-brand">
+            <img src="logos/azra-enterprise-logo.svg" alt="AE" />
+            <span>Azra Group</span>
+          </div>
+
+          <button type="button" class="dash-nav-btn" [class.active]="dashboardTab() === 'profile'" (click)="setDashboardTab('profile')">
+            Executive Profile
+          </button>
+          <button type="button" class="dash-nav-btn" [class.active]="dashboardTab() === 'divisions'" (click)="setDashboardTab('divisions')">
+            Supply Divisions
+          </button>
+          <button type="button" class="dash-nav-btn" [class.active]="dashboardTab() === 'standards'" (click)="setDashboardTab('standards')">
+            ISO Standards
+          </button>
+          <button type="button" class="dash-nav-btn" [class.active]="dashboardTab() === 'social'" (click)="setDashboardTab('social')">
+            Social &amp; Links
+          </button>
+
+          <div class="dash-office-note">
+            <small>Headquarters</small>
+            <span>House 40, Rd 11, Nikunja-2, Khilkhet, Dhaka-1229</span>
+          </div>
+        </aside>
+
+        <div class="dash-main">
+          <div class="dash-topbar">
+            <div>
+              <span class="dash-kicker">Managing Director Profile</span>
+              <h3>{{ company.profile().director.name }}</h3>
+            </div>
+            <div class="dash-logos-pair">
+              <img src="logos/azra-enterprise-logo.svg" alt="Azra Enterprise" />
+              <img src="logos/azratech-logo.svg" alt="Azratech International Ltd." />
+            </div>
+          </div>
+
+          <!-- 4 Summary Stat Cards (matching Sasico Dashboard summary row) -->
+          <div class="dash-kpi-row">
+            <div class="dash-kpi">
+              <span class="kpi-dot purple"></span>
+              <strong>+8801724-721274</strong>
+              <button type="button" class="kpi-copy" (click)="copyValue('+8801724-721274', 'p1')">
+                {{ copiedKey() === 'p1' ? 'Copied' : 'Copy Primary Mobile' }}
+              </button>
+            </div>
+            <div class="dash-kpi">
+              <span class="kpi-dot blue"></span>
+              <strong>+8801711-358541</strong>
+              <button type="button" class="kpi-copy" (click)="copyValue('+8801711-358541', 'p2')">
+                {{ copiedKey() === 'p2' ? 'Copied' : 'Copy Office Mobile' }}
+              </button>
+            </div>
+            <div class="dash-kpi">
+              <span class="kpi-dot lime"></span>
+              <strong>{{ company.profile().contact.websiteLabel }}</strong>
+              <a [href]="company.profile().contact.websiteUrl" target="_blank" rel="noopener" class="kpi-copy">Visit Website &nearr;</a>
+            </div>
+            <div class="dash-kpi">
+              <span class="kpi-dot orange"></span>
+              <strong>azra.enterprise2019</strong>
+              <button type="button" class="kpi-copy" (click)="copyValue(company.profile().contact.email, 'em')">
+                {{ copiedKey() === 'em' ? 'Copied' : 'Copy @gmail.com' }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Dashboard Lower Panel -->
+          <div class="dash-lower-grid">
+            @if (dashboardTab() === 'profile') {
+              <div class="dash-widget">
+                <h4>Leadership &amp; Office Details</h4>
+                <p>{{ company.profile().director.bio }}</p>
+                <div class="dash-address-bar">
+                  <strong>Address:</strong>
+                  <a [href]="company.profile().contact.mapsUrl" target="_blank" rel="noopener">
+                    {{ company.profile().contact.address }} &nearr;
+                  </a>
+                </div>
+              </div>
+              <div class="dash-widget">
+                <h4>Connect on Social Media</h4>
+                <div class="dash-social-chips">
+                  @for (s of company.profile().socials; track s.id) {
+                    <a [href]="s.url" target="_blank" rel="noopener" class="dash-social-chip">{{ s.label }} &nearr;</a>
+                  }
+                </div>
+              </div>
+            } @else if (dashboardTab() === 'divisions') {
+              <div class="dash-widget wide">
+                <h4>Core Business Divisions</h4>
+                <div class="dash-mini-list">
+                  @for (svc of company.profile().services; track svc.id) {
+                    <div class="dash-mini-row">
+                      <span class="mini-badge">{{ svc.number }}</span>
+                      <div>
+                        <strong>{{ svc.title }}</strong>
+                        <small>{{ svc.items.join(' • ') }}</small>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            } @else if (dashboardTab() === 'standards') {
+              <div class="dash-widget wide">
+                <h4>Supported ISO/IEC Accreditation Standards</h4>
+                <div class="dash-mini-list">
+                  @for (iso of company.profile().isoStandards; track iso.code) {
+                    <div class="dash-mini-row">
+                      <span class="mini-badge">{{ iso.code }}</span>
+                      <div>
+                        <strong>{{ iso.title }}</strong>
+                        <small>{{ iso.focus }}</small>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            } @else {
+              <div class="dash-widget wide">
+                <h4>Official Social Media &amp; Channels</h4>
+                <div class="dash-social-chips">
+                  @for (s of company.profile().socials; track s.id) {
+                    <a [href]="s.url" target="_blank" rel="noopener" class="dash-social-chip">
+                      <strong>{{ s.label }}:</strong> {{ s.handle }}
+                    </a>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. TRUSTED BRANDS STRIP (SASICO .brand-sec11) -->
+<section class="brand-sec11">
+  <div class="sasico-container">
+    <p class="brand-caption">Group entities &amp; associated product brands</p>
+    <div class="brand-strip-row">
+      @for (brand of company.profile().brands; track brand.name) {
+        <div class="brand-logo-item">
+          <div class="brand-pill-bg">
+            <img [src]="brand.logoUrl" [alt]="brand.name" />
+          </div>
+          <span>{{ brand.name }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 3. 3x2 FEATURES / SOLUTIONS GRID (SASICO .feature-sec11) -->
+<section class="feature-sec11" id="solutions">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">Solutions Included</span>
+      <h2 class="title">Powerful Industrial, Lab &amp; Consultancy Solutions</h2>
+    </div>
+
+    <div class="features-grid11">
+      @for (fb of featureBlocks; track fb.id) {
+        <article class="feature-block11">
+          <div class="feature-preview-box">
+            <span class="preview-tag" [attr.data-tone]="fb.tone">{{ fb.tag }}</span>
+            <ul class="preview-items">
+              @for (it of fb.items; track it) {
+                <li><i></i>{{ it }}</li>
+              }
+            </ul>
+          </div>
+          <div class="feature-body">
+            <h3>{{ fb.title }}</h3>
+            <p>{{ fb.description }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 4. HOW IT WORKS — 4 NUMBERED STEPS (SASICO .service-sec11) -->
+<section class="service-sec11" id="process">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">How it works</span>
+      <h2 class="title">Streamlined Procurement &amp; Accreditation Process</h2>
+    </div>
+
+    <div class="ser-info11">
+      <div class="steps-grid11">
+        @for (st of processSteps; track st.num) {
+          <div class="step-card11">
+            <div class="step-circle">{{ st.num }}</div>
+            <h3>{{ st.title }}</h3>
+            <p>{{ st.desc }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. OVERLAPPING INTERACTIVE TABS + PANEL (SASICO .benefit-sec11) -->
+<section class="benefit-sec11" id="benefits">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">Why partner with us</span>
+      <h2 class="title">Explore Every Division &amp; ISO Standard</h2>
+    </div>
+
+    <div class="benefit-tabs-row">
+      @for (tab of benefitTabs; track tab.id) {
+        <button
+          type="button"
+          class="benefit-tab-card"
+          [class.active]="activeBenefitId() === tab.id"
+          (click)="selectBenefit(tab.id)"
+        >
+          <span class="tab-dot"></span>
+          <strong>{{ tab.shortTitle }}</strong>
+        </button>
+      }
+    </div>
+
+    <div class="benefit-panel11">
+      <div class="benefit-panel-left">
+        <h3>{{ activeBenefit().headline }}</h3>
+        <p>{{ activeBenefit().description }}</p>
+        <ul class="benefit-checks">
+          @for (b of activeBenefit().bullets; track b) {
+            <li><span class="check-badge">&check;</span>{{ b }}</li>
+          }
+        </ul>
+        <button type="button" class="btn-style1" (click)="inquireTopic(activeBenefit().topic)">
+          Request Quotation
+        </button>
+      </div>
+
+      <div class="benefit-panel-right">
+        <div class="analytics-card primary">
+          <span>{{ activeBenefit().metricLabel }}</span>
+          <strong>{{ activeBenefit().metricValue }}</strong>
+          <div class="mini-bars">
+            <i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="analytics-card secondary">
+          <span>{{ activeBenefit().subLabel }}</span>
+          <strong>{{ activeBenefit().subValue }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. FAQ ACCORDION (SASICO .faq-sec11) -->
+<section class="faq-sec11" id="questions">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">Asked Questions</span>
+      <h2 class="title">Still Curious? Find Your Answers Below</h2>
+    </div>
+
+    <div class="faq-box11">
+      @for (item of faqs; track item.q; let idx = $index) {
+        <div class="faq-item11" [class.open]="openFaqIndex() === idx">
+          <button type="button" class="faq-trigger" (click)="toggleFaq(idx)">
+            <span>{{ item.q }}</span>
+            <span class="faq-arrow-btn">{{ openFaqIndex() === idx ? '↑' : '→' }}</span>
+          </button>
+          @if (openFaqIndex() === idx) {
+            <div class="faq-answer">
+              <p>{{ item.a }}</p>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 7. SOCIAL MEDIA & CHANNELS PILL GRID (SASICO .platform-sec11) -->
+<section class="platform-sec11">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">Social &amp; Direct Links</span>
+      <h2 class="title">Connect Across Official Channels</h2>
+    </div>
+
+    <div class="platforms-grid11">
+      @for (s of company.profile().socials; track s.id) {
+        <a [href]="s.url" target="_blank" rel="noopener" class="platform-pill11">
+          <span class="platform-icon-circle" [attr.data-social]="s.id">
+            @switch (s.icon) {
+              @case ('whatsapp') { WA }
+              @case ('facebook') { FB }
+              @case ('instagram') { IG }
+              @case ('linkedin') { IN }
+              @case ('globe') { WEB }
+              @case ('email') { @ }
+            }
+          </span>
+          <div>
+            <strong>{{ s.label }}</strong>
+            <small>{{ s.handle }}</small>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<!-- 8. CONTACT / INQUIRY SECTION (SASICO .newsletter-sec11) -->
+<section class="newsletter-sec11" id="contact">
+  <div class="sasico-container">
+    <div class="sec-title">
+      <span class="sub-title">Direct Contact</span>
+      <h2 class="title">Get in Touch With Md. Mainul Islam</h2>
+    </div>
+
+    <div class="contact-card11">
+      <div class="contact-card-info">
+        <div class="contact-meta-grid">
+          <div class="c-meta">
+            <small>Managing Director</small>
+            <strong>{{ company.profile().director.name }}</strong>
+          </div>
+          <div class="c-meta">
+            <small>Phone / WhatsApp</small>
+            <strong>{{ company.profile().contact.phones.join(' / ') }}</strong>
+          </div>
+          <div class="c-meta">
+            <small>Email &amp; Website</small>
+            <strong>{{ company.profile().contact.email }} &bull; {{ company.profile().contact.websiteLabel }}</strong>
+          </div>
+          <div class="c-meta">
+            <small>Office Address</small>
+            <a [href]="company.profile().contact.mapsUrl" target="_blank" rel="noopener">
+              {{ company.profile().contact.address }} &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form11">
+        <div class="form-row11">
+          <input type="text" [(ngModel)]="senderName" placeholder="Your Name / Company" />
+          <input type="tel" [(ngModel)]="senderPhone" placeholder="Phone / WhatsApp" />
+          <select [(ngModel)]="selectedTopic">
+            <option value="Textile Chemicals Supply">Textile Chemicals Supply</option>
+            <option value="Laboratory Chemicals, Reagents & Consumables">Lab Chemicals &amp; Consumables</option>
+            <option value="ISO/IEC Accreditation Consultancy">ISO/IEC Consultancy</option>
+            <option value="Garments Accessories Supply">Garments Accessories</option>
+          </select>
+        </div>
+        <div class="form-row-msg">
+          <input type="text" [(ngModel)]="messageBody" placeholder="Describe chemicals, lab items, or ISO standard needed..." />
+          <button type="button" class="btn-style1" (click)="sendViaWhatsApp()">Send on WhatsApp</button>
+          <button type="button" class="btn-outline11" (click)="sendViaEmail()">Send Email</button>
+        </div>
+
+        <div class="perks-row11">
+          <span>&check; Fast Quotation Response</span>
+          <span>&check; Dhaka-Wide &amp; Nationwide Delivery</span>
+          <span>&check; ISO/IEC Certified Guidance</span>
+        </div>
+
+        @if (formNotice()) {
+          <div class="notice11">{{ formNotice() }}</div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Azra Enterprise AE Logo">
+  <title>Azra Enterprise Logo</title>
+  <!-- Outer blue segmented ring -->
+  <path d="M 86 24 A 44 44 0 1 0 100 72" fill="none" stroke="#189AD3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M 98 42 A 44 44 0 0 1 103 58" fill="none" stroke="#189AD3" stroke-width="10" stroke-linecap="round"/>
+  <!-- Stylized red 'A' on the left -->
+  <path d="M 27 84 L 46 33 L 58 33 L 58 84 L 49 84 L 49 69 L 37 69 L 33 84 Z M 40 60 L 49 60 L 49 44 Z" fill="#D91E26"/>
+  <!-- Three emerald green horizontal bars forming 'E' on the right -->
+  <rect x="64" y="34" width="28" height="10" rx="2" fill="#0F7A3E"/>
+  <rect x="64" y="55" width="24" height="10" rx="2" fill="#0F7A3E"/>
+  <rect x="64" y="74" width="28" height="10" rx="2" fill="#0F7A3E"/>
+</svg>

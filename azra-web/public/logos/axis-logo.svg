@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 380" width="640" height="380" role="img" aria-label="AXIS Vector Logo">
+  <title>AXIS</title>
+  <defs>
+    <style>
+      .red { fill: #E11B22; }
+      .green { fill: #007A3D; }
+    </style>
+  </defs>
+
+  <!-- Letter A (Red) : x 66..196 -->
+  <path class="red" d="M 142 132 L 196 132 L 196 246 L 164 246 L 164 216 L 116 216 L 96 246 L 66 246 L 142 132 Z M 131 192 L 164 192 L 164 156 Z"/>
+
+  <!-- Letter I (Red) : x 344..378 -->
+  <rect class="red" x="344" y="132" width="34" height="114" rx="4"/>
+
+  <!-- Letter S (Red) : x 398..520 -->
+  <path class="red" d="M 412 132 L 502 132 C 510 132 516 138 516 146 L 516 160 L 436 160 C 430 160 426 164 426 170 C 426 176 430 180 436 180 L 492 180 C 510 180 520 190 520 208 L 520 218 C 520 236 510 246 492 246 L 400 246 L 400 218 L 482 218 C 488 218 492 214 492 208 C 492 202 488 198 482 198 L 426 198 C 408 198 398 188 398 170 L 398 152 C 398 140 404 132 412 132 Z"/>
+
+  <!-- Green X (right-to-left diagonal arm) : x 210..326 -->
+  <path class="green" d="M 294 132 L 328 132 L 242 246 L 208 246 Z"/>
+
+  <!-- White knockout around the sweeping swoosh -->
+  <path fill="#FFFFFF" d="M 218 122 C 252 166 292 210 338 250 L 316 266 C 272 224 234 180 200 136 Z"/>
+
+  <!-- Primary Green Sweeping Orbit Swoosh forming the main diagonal of X -->
+  <path class="green" d="M 380 108
+    C 326 72 260 48 212 56
+    C 184 62 176 84 196 114
+    C 240 180 326 264 414 308
+    C 462 332 500 334 516 314
+    C 526 300 526 286 520 274
+    C 536 296 534 322 514 338
+    C 486 360 432 354 366 320
+    C 274 272 186 182 154 108
+    C 138 66 156 38 202 42
+    C 258 46 328 74 380 108 Z"/>
+
+  <!-- Upper Thin Red Inner Accent Swoosh -->
+  <path class="red" d="M 368 110
+    C 322 84 264 70 228 80
+    C 216 84 210 92 214 102
+    C 202 88 208 72 226 67
+    C 266 56 324 76 368 110 Z"/>
+
+  <!-- Lower Thin Red Outer Accent Swoosh -->
+  <path class="red" d="M 218 228
+    C 278 280 356 324 418 340
+    C 402 344 384 340 364 332
+    C 304 306 244 266 206 232 Z"/>
+</svg>

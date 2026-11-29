@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 110" width="140" height="110" role="img" aria-label="Azratech International Ltd. Logo">
+  <title>Azratech International Ltd. Logo</title>
+  <!-- Left dark charcoal/slate upward 'A' leg -->
+  <path d="M 16 92 L 46 22 L 59 22 L 32 92 Z" fill="#232B32"/>
+  <!-- Inner red/green swoosh & dynamic 'A' crossbar -->
+  <path d="M 38 74 C 52 58 68 54 84 62 L 60 22 L 48 22 L 66 56 C 54 57 44 63 38 74 Z" fill="#0F7A3E"/>
+  <!-- Right green ascending check / ribbon -->
+  <path d="M 60 22 L 82 78 L 116 30 C 102 52 90 74 82 92 L 72 92 L 50 32 Z" fill="#2CA84A"/>
+  <!-- Red dynamic accent stroke & dot -->
+  <path d="M 46 72 C 58 66 72 67 84 74 L 80 82 C 69 75 56 74 44 79 Z" fill="#D91E26"/>
+  <circle cx="114" cy="24" r="6.5" fill="#D91E26"/>
+</svg>
